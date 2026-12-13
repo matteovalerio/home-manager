@@ -5,7 +5,10 @@ export const expenseUpsertSchema = z.object({
   name: z.string().nonempty("Richiesto"),
   amount: toNumber(
     z
-      .number({ required_error: "Importo richiesto" })
+      .number({
+        error: (issue) =>
+          issue.input === undefined ? "Importo richiesto" : undefined,
+      })
       .positive("Importo positivo")
   ),
   paidAt: z.date(),
